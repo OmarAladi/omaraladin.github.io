@@ -1,0 +1,71 @@
+/* Shared stage drawing tokens */
+.d-line { stroke: var(--line-strong); stroke-width: 1.2; fill: none; }
+.d-box { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.2; }
+.d-text { fill: var(--muted); font-family: var(--sans); font-size: 15px; }
+.d-text-strong { fill: var(--text); font-family: var(--sans); font-size: 15px; font-weight: 500; }
+.d-amber { fill: var(--amber); }
+.d-amber-stroke { stroke: var(--amber); }
+.d-fade { opacity: 0; transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.big-num { fill: var(--amber-ink); font-family: var(--sans); font-weight: 500; letter-spacing: -0.03em; }
+
+/* Marketing stage */
+.mk-node .d-box { transition: stroke .5s, fill .5s; }
+.mk-issue { transition: opacity .5s; }
+.mk-wire { stroke-dasharray: 4 6; transition: stroke .5s, opacity .5s; opacity: .0; }
+[data-step="2"] .mk-wire, [data-step="3"] .mk-wire { opacity: 1; stroke: var(--amber); animation: dash 1.2s linear infinite; }
+[data-step="2"] .mk-node .d-box, [data-step="3"] .mk-node .d-box { stroke: var(--amber); fill: var(--amber-soft); }
+[data-step="2"] .mk-issue, [data-step="3"] .mk-issue { opacity: 0; }
+[data-step="2"] .mk-hub .d-box, [data-step="3"] .mk-hub .d-box { stroke: var(--amber); }
+.mk-sol { opacity: 0; transition: opacity .5s .15s; fill: var(--amber-ink); font-family: var(--sans); font-size: 13px; }
+[data-step="2"] .mk-sol, [data-step="3"] .mk-sol { opacity: 1; }
+.mk-issue { fill: var(--muted); font-family: var(--sans); font-size: 13px; }
+.mk-result { opacity: 0; transition: opacity .6s .2s; }
+[data-step="3"] .mk-result { opacity: 1; }
+[data-step="3"] .mk-graph { opacity: .1; }
+.mk-graph { transition: opacity .6s; }
+@keyframes dash { to { stroke-dashoffset: -20; } }
+
+/* Sharia stage */
+.sh-clause { fill: var(--line-strong); transition: fill .5s, width .6s var(--ease); }
+.sh-flag { opacity: 0; transition: opacity .5s; }
+.sh-scan { opacity: 0; }
+[data-step="2"] .sh-scan { opacity: 1; animation: contractScan 2.4s var(--ease) infinite; }
+[data-step="2"] .sh-clause.bad, [data-step="3"] .sh-clause.bad { fill: var(--amber); }
+[data-step="2"] .sh-flag.bad-tag { opacity: 1; }
+[data-step="3"] .sh-clause.bad { fill: var(--text); }
+[data-step="3"] .sh-flag.fixed-tag { opacity: 1; }
+[data-step="3"] .sh-basis { opacity: 1; }
+.sh-basis { opacity: 0; transition: opacity .6s .2s; }
+@keyframes contractScan { 0% { transform: translateY(0); } 100% { transform: translateY(330px); } }
+
+/* QC stage */
+.qc-belt-move { stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 2 14; animation: belt 1s linear infinite; }
+@keyframes belt { to { stroke-dashoffset: 16; } }
+.qc-box { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.2; transition: stroke .4s, fill .4s; }
+.qc-beam { fill: var(--amber); opacity: 0; transition: opacity .5s; }
+[data-step="2"] .qc-beam, [data-step="3"] .qc-beam { opacity: .14; }
+.qc-bad { transition: transform .8s var(--ease); }
+[data-step="2"] .qc-bad .qc-box, [data-step="3"] .qc-bad .qc-box { stroke: var(--amber); fill: var(--amber-soft); }
+.qc-bad-tag { opacity: 0; transition: opacity .4s; }
+[data-step="2"] .qc-bad-tag { opacity: 1; }
+[data-step="3"] .qc-bad { transform: translateY(150px); }
+.qc-bin { opacity: 0; transition: opacity .5s; }
+[data-step="3"] .qc-bin { opacity: 1; }
+.qc-result { opacity: 0; transition: opacity .6s .3s; }
+[data-step="3"] .qc-result { opacity: 1; }
+.qc-late { transition: opacity .5s; }
+[data-step="2"] .qc-late, [data-step="3"] .qc-late { opacity: 0; }
+
+/* Invoice stage */
+.iv-sheet { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.2; transition: transform .9s var(--ease), opacity .7s; transform-box: fill-box; transform-origin: center; }
+.iv-row { opacity: 0; transition: opacity .4s; }
+[data-step="2"] .iv-row, [data-step="3"] .iv-row { opacity: 1; }
+[data-step="2"] .iv-sheet, [data-step="3"] .iv-sheet { transform: translate(var(--tx), var(--ty)) scale(.2); opacity: 0; }
+.iv-table { opacity: 0; transition: opacity .6s .2s; }
+[data-step="2"] .iv-table, [data-step="3"] .iv-table { opacity: 1; }
+.iv-result { opacity: 0; transition: opacity .6s .2s; }
+[data-step="3"] .iv-result { opacity: 1; }
+[data-step="3"] .iv-table { opacity: .1; }
+.iv-count { transition: opacity .5s; }
+[data-step="2"] .iv-count, [data-step="3"] .iv-count { opacity: 0; }
+

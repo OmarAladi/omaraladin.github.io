@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="232" viewBox="0 0 1000 232" preserveAspectRatio="none">
+<defs><filter id="depth"><feGaussianBlur stdDeviation="4.5"/></filter>
+ <linearGradient id="paper" x2=".35" y2="1"><stop stop-color="#b9bbc0"/><stop offset=".31" stop-color="#e0e1e4"/><stop offset="1" stop-color="#fafafa"/></linearGradient>
+ <linearGradient id="fold" x2=".05" y2="1"><stop stop-color="#fcfcfd"/><stop offset=".68" stop-color="#eeeff1"/><stop offset="1" stop-color="#dcdee2"/></linearGradient>
+ <pattern id="shade" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 8 9 0M1 9 11 2" stroke="#46474a" stroke-opacity=".56" stroke-width=".74"/></pattern>
+ <filter id="pulp"><feTurbulence baseFrequency=".68" numOctaves="3" stitchTiles="stitch" type="fractalNoise"/><feColorMatrix type="saturate" values="0"/></filter>
+ <clipPath id="edge"><path d="M2 2Q240 79 499 152Q772 71 998 2V223Q998 230 989 230H12Q2 230 2 223Z"/></clipPath>
+</defs>
+<g stroke-linejoin="round" stroke="#393a3d" stroke-width="1.6">
+ <path fill="url(#paper)" d="M2 2Q240 79 499 152Q772 71 998 2V223Q998 230 989 230H12Q2 230 2 223Z"/>
+ <path fill="url(#shade)" stroke="none" d="M4 207 357 101 405 115 3 226Z M995 217 668 105 627 109 996 228Z M4 3 45 19 8 18 8 214Z M997 4 994 192 984 67 989 16 928 28Z"/>
+ <path filter="url(#depth)" stroke-width="9" stroke-opacity=".3" fill="none" d="M3 225Q199 161 463 98Q501 89 535 98Q762 152 997 225"/>
+ <path fill="url(#fold)" d="M3 224Q199 163 463 100Q501 91 535 100Q762 154 997 224Q994 230 988 230H10Q5 230 3 224Z"/>
+ <path d="M12 217L461 105Q503 96 537 105L981 219" stroke-width="2.5" stroke="#ffffff" opacity=".85" fill="none"/>
+ <path stroke-width=".85" stroke="#5c5d60" fill="none" d="M7 223Q202 160 462 102M555 107Q727 142 992 225M3 6 240 79M997 6 853 48M12 227Q502 223 977 228"/>
+ <path stroke="none" fill="url(#shade)" d="M17 225L508 224 985 219 991 227 8 229Z"/>
+</g>
+<g clip-path="url(#edge)"><rect width="1000" height="232" filter="url(#pulp)" opacity=".26"/></g>
+</svg>
